@@ -22,6 +22,9 @@ Start here 👇 (Highlighted real-world case studies)
 
 * 🛡️ [The Finance Trail - Splunk DFIR & Acquisition-Review Incident Investigation](./investigations/TheFinanceTrail.md)
 
+* 🛡️ [Hunt Me I: Payment Collectors - Elastic Threat Hunting & Data Exfiltration Chain Reconstruction](./investigations/Hunt-Me-I-Payment-Collectors.md)
+
+
 * 🛡️ [Zero Tolerance – Multi-Stage Incident Response & Host Forensics](./investigations/Zero-Tolerance.md)
 
 * 🛡️ [The O365 Intrusion - Cloud Incident Response & M365 Forensics](./investigations/O365-Intrusion.md)
@@ -145,6 +148,15 @@ Start here 👇 (Highlighted real-world case studies)
 * **Cryptographic artifact extraction** validating file stream and process hashes (`AAD4B231C4AFC7D02A09344545A957086FE36CD6A9CCA8F1F92E1AC3DDFFAC5C`).
 * **Persistence & C2 traffic telemetry** tracking scheduled task creation (`VantaraUpdateCheck`), WFP port correlation (`50611`), and C2 failover latency (`api-lawsoncdn.net`).
 * **Data staging & exfiltration analysis** uncovering PowerShell archiving commands (`Compress-Archive`) and subsequent SMB2 write operations (`review_notes_2026.zip`).
+
+---
+
+### 🛡️ Hunt Me I: Payment Collectors Investigation
+
+* **Phishing & LNK execution** tracing `Invoice_AT_2023-227.zip` (`OUTLOOK.EXE`) and extracted `Payment_Invoice.pdf.lnk.lnk` (`Explorer.EXE`) on `wkstn-01`
+* **Reverse shell & enumeration** via `powershell.exe` fetching `powercat.ps1` (`2.tcp.ngrok.io:19282`), running `systeminfo.exe`/`whoami.exe`/`net.exe`, and downloading `PowerView.ps1`
+* **File share staging & archiving** mapping `\\FILESRV-01\SSF-FinancialRecords` (`Z:`), copying `ClientPortfolioSummary.xlsx` via `Robocopy.exe` to `exfiltration`, and creating `exfilt8me.zip`
+* **DNS exfiltration & flag recovery** (`T1048`) via chunked `nslookup.exe` queries to `*.haz4rdw4re.io` and Base64 decoding yielding `THM{1497321f4f6f059a52dfb124fb16566e}`
 
 ---
 
