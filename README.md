@@ -22,6 +22,8 @@ Start here 👇 (Highlighted real-world case studies)
 
 * 🛡️ [The Finance Trail - Splunk DFIR & Acquisition-Review Incident Investigation](./investigations/TheFinanceTrail.md)
 
+* 🛡️ [Hunt Me II: Typo Squatters - Elastic SIEM Incident Investigation & Active Directory Attack Chain](./investigations/investigations/Hunt-Me-II:Typo-Squatters.md)
+
 * 🛡️ [Hunt Me I: Payment Collectors - Elastic Threat Hunting & Data Exfiltration Chain Reconstruction](./investigations/Hunt-Me-I-Payment-Collectors.md)
 
 
@@ -148,6 +150,16 @@ Start here 👇 (Highlighted real-world case studies)
 * **Cryptographic artifact extraction** validating file stream and process hashes (`AAD4B231C4AFC7D02A09344545A957086FE36CD6A9CCA8F1F92E1AC3DDFFAC5C`).
 * **Persistence & C2 traffic telemetry** tracking scheduled task creation (`VantaraUpdateCheck`), WFP port correlation (`50611`), and C2 failover latency (`api-lawsoncdn.net`).
 * **Data staging & exfiltration analysis** uncovering PowerShell archiving commands (`Compress-Archive`) and subsequent SMB2 write operations (`review_notes_2026.zip`).
+
+---
+
+### 🛡️ Hunt Me II: Typo Squatters Investigation
+
+* **Full attack chain reconstruction** of a typosquatted installer intrusion leading to credential theft, privilege escalation, DCSync, and ransomware deployment (`bomb.exe`) across workstations and Active Directory
+* **Initial access & execution analysis** tracing a malvertised `7zipp.org` installer (`7z2301-x64.msi`) and in-memory PowerShell stager executing under `NT AUTHORITY\SYSTEM`
+* **Persistence & masquerading tracking** identifying a decoy 7-Zip binary alongside a `LocalSystem` auto-start service (`7zService`)
+* **Credential access & lateral movement mapping** covering LSASS parsing, pass-the-hash, password reset, and movement to `WKSTN-02`
+* **Domain escalation & impact scoping** tracking `AD Recovery` group abuse, `Invoke-SharpKatz.ps1` DCSync against `DC-01`, and WinRM-driven ransomware execution (`bomb.exe`)
 
 ---
 
