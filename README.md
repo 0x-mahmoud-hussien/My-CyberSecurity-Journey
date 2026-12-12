@@ -22,7 +22,7 @@ Start here 👇 (Highlighted real-world case studies)
 
 * 🛡️ [The Finance Trail - Splunk DFIR & Acquisition-Review Incident Investigation](./investigations/TheFinanceTrail.md)
 
-* 🛡️ [Hunt Me II: Typo Squatters - Elastic SIEM Incident Investigation & Active Directory Attack Chain](./investigations/investigations/Hunt-Me-II:Typo-Squatters.md)
+* 🛡️ [Hunt Me II: Typo Squatters - Elastic SIEM Incident Investigation & Active Directory Attack Chain](./investigations/Hunt-Me-II:Typo-Squatters.md)
 
 * 🛡️ [Hunt Me I: Payment Collectors - Elastic Threat Hunting & Data Exfiltration Chain Reconstruction](./investigations/Hunt-Me-I-Payment-Collectors.md)
 
