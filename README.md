@@ -39,6 +39,8 @@ Start here 👇 (Highlighted real-world case studies)
 
 * 🛡️ [PS Eclipse - Splunk SIEM Incident Investigation & Ransomware Chain Reconstruction](./investigations/PS-Eclipse.md)
 
+* 🛡️ [ExfilNode - Linux Disk Forensics & Insider Threat Investigation](./investigations/ExfilNode.md)
+
 * 🛡️ [HackTheBox Sherlock: Memory Forensics & Endpoint Compromise Analysis](./investigations/Memory_Analysis.md)
 
 * 🕸️ [DeceptiTech – Honeypot Initial Access Investigation](./investigations/Initial-Access-Pot.md)
@@ -238,6 +240,17 @@ Start here 👇 (Highlighted real-world case studies)
 * **Privileged persistence analysis** leveraging Windows scheduled tasks (`SCHTASKS`) configured to trigger on Application Event ID 777 under `NT AUTHORITY\SYSTEM` privileges.
 * **C2 communication & IOC extraction** mapping outbound connections to Ngrok forwarding proxies (`hxxp[://]9030-181-215-214-32[.]ngrok[.]io`).
 * **Malware attribution & artifact mapping** identifying the underlying **BlackSun.ps1** ransomware script via VirusTotal hash intelligence alongside dropped ransom notes and desktop wallpaper IOCs (`C:\Users\Public\Pictures\blacksun.jpg`).
+
+---
+
+### 🛡️ ExfilNode - Linux Disk Forensics & Insider Threat Investigation
+
+* **Full attack chain reconstruction** tracking an insider data exfiltration incident on a personal Linux workstation (`Liam-PC`) following the initial breach.
+* **USB & staging artifact analysis** correlating `syslog` events (`Disk 2.0`, serial `2651931097993496666`) with a hidden `.bashrc` alias (`transferfiles`) used to copy **Critical Data TECH THM** locally.
+* **Exfiltration & network mapping** uncovering unencrypted HTTP POST transfers via `curl` to a spoofed domain (`tehc-thm.thm`) resolved manually in `/etc/hosts` to `5.45.102.93`.
+* **Motive & anti-forensics detection** recovering a **$10,000** payment request (`mth`) and exposing timestomped files (`file3.txt`, `file7.txt`) in `/home/liam/Public/.hidden/` via MACB metadata analysis (`stat`).
+* **External double-cross tracking** identifying unauthorized SSH access from `94.102.51.15` just hours after exfiltration using Liam's valid credentials.
+* **Persistence & monitoring discovery** isolating a malicious **Cron job** exfiltrating Liam's username and recent `.bash_history` commands every 30 minutes to `http://192.168.1.23/logger.php`.
 
 ---
 
